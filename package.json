@@ -9,7 +9,7 @@
     "build": "vite build",
     "start": "vite build && tsx server/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",
-    "test": "tsx --test shared/dedupe.test.ts shared/planner.test.ts server/reader.test.ts server/uiDump.test.ts server/executor.test.ts",
+    "test": "node --import tsx --test shared/dedupe.test.ts shared/planner.test.ts server/reader.test.ts server/uiDump.test.ts server/executor.test.ts src/sorting.test.ts",
     "serve": "tsx server/index.ts"
   },
   "dependencies": {

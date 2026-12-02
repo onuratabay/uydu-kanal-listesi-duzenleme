@@ -385,6 +385,17 @@ export interface DeleteParams {
   removeIds: number[];
 }
 
+/** "1 kanal" ile "10 kanal" aynı onay değildir. */
+export function deletionCountMatches(message: string | null, expected: number): boolean {
+  const counts = message?.match(/\d+/g) ?? [];
+  return counts.length === 1 && Number(counts[0]) === expected;
+}
+
+/** Onay penceresinin kapanması tek başına silmenin başarılı olduğunu göstermez. */
+export function deletionCompleted(screen: ScreenState): boolean {
+  return screen.kind === 'delete' && screen.deleteCount === 0 && !screen.rows.some((row) => row.checked);
+}
+
 /**
  * Seçimleri iptal ederek silme ekranından çıkar. LiveTV kanalları yalnızca onay penceresinde
  * "Tamam"a basılınca siler; ekrandan GERİ ile çıkmak işaretleri atar, hiçbir kanal silinmez.
@@ -458,7 +469,7 @@ export async function deleteChannels(p: DeleteParams, hooks: Omit<Hooks, 'journa
     if (!s.deleteFloatFocused) throw new AbortError('Sil butonuna geçilemedi');
     await press([KEY.CENTER], 900);
     s = await dumpScreen();
-    if (s.kind !== 'message' || !s.messageText?.includes(String(targets.length))) {
+    if (s.kind !== 'message' || !deletionCountMatches(s.messageText, targets.length)) {
       throw new AbortError(`Onay penceresi beklenen sayıyı göstermiyor: "${s.messageText ?? describe(s)}"`);
     }
     for (const code of [KEY.LEFT, KEY.RIGHT, KEY.RIGHT]) {
@@ -477,8 +488,11 @@ export async function deleteChannels(p: DeleteParams, hooks: Omit<Hooks, 'journa
   await press([KEY.CENTER], 2000);
   for (let poll = 0; poll < 20; poll++) {
     s = await dumpScreen();
-    if (s.kind !== 'message' && !(s.kind === 'delete' && (s.deleteCount ?? 0) > 0)) break;
+    if (deletionCompleted(s)) break;
     await sleep(1000);
+  }
+  if (!deletionCompleted(s)) {
+    throw new AbortError('Silme onayı gönderildi ancak sonuç doğrulanamadı. İşlemi tekrarlamadan önce TV listesini yeniden okuyun.');
   }
   hooks.progress({ phase: 'Bitti', done: targets.length, total: targets.length });
   return { deleted: targets.length };

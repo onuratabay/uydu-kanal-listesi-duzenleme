@@ -1,0 +1,53 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.tvkanallari.app'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'com.onuratabay.tvchannels'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-internal'
+            buildConfigField 'boolean', 'TV_WRITE_ENABLED', 'true'
+        }
+        release {
+            // Gerçek TV doğrulaması ve Play izin incelemesi tamamlanana kadar kapalı.
+            buildConfigField 'boolean', 'TV_WRITE_ENABLED', 'false'
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions { unitTests.returnDefaultValues = true }
+    lint { abortOnError true }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}
+
+// İmzalama bilgileri kaynak kodda veya Gradle argümanlarında tutulmaz.
+def uploadStore = System.getenv('TVKM_UPLOAD_STORE')
+if (uploadStore) {
+    android.signingConfigs {
+        upload {
+            storeFile file(uploadStore)
+            storePassword System.getenv('TVKM_UPLOAD_STORE_PASSWORD')
+            keyAlias System.getenv('TVKM_UPLOAD_KEY_ALIAS')
+            keyPassword System.getenv('TVKM_UPLOAD_KEY_PASSWORD')
+        }
+    }
+    android.buildTypes.release.signingConfig = android.signingConfigs.upload
+}

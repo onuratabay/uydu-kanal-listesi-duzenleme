@@ -114,6 +114,8 @@ export function orderFromImport(
   const unmatched: string[] = [];
   for (const e of entries) {
     let hit: Channel | undefined = e.id !== undefined ? remaining.get(e.id) : undefined;
+    // Kanal kimlikleri farklı TV'lerde (ve ekran okumalarında) yeniden kullanılabilir.
+    if (hit && e.name && normName(hit.name) !== normName(e.name)) hit = undefined;
     if (!hit && e.name) hit = [...remaining.values()].find((c) => normName(c.name) === normName(e.name!));
     if (hit) {
       order.push(hit.id);
@@ -132,18 +134,43 @@ export function parseImport(text: string): { id?: number; name?: string }[] {
   if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
     const data = JSON.parse(trimmed);
     if (Array.isArray(data)) return data.map((x) => (typeof x === 'number' ? { id: x } : { id: x.id, name: x.name }));
-    if (Array.isArray(data.order)) return data.order.map((id: number) => ({ id }));
+    if (Array.isArray(data.order)) {
+      const names = new Map<number, string>((Array.isArray(data.channels) ? data.channels : [])
+        .filter((c: unknown): c is { id: number; name: string } => !!c && typeof c === 'object' && 'id' in c && 'name' in c && typeof c.id === 'number' && typeof c.name === 'string')
+        .map((c: { id: number; name: string }) => [c.id, c.name]));
+      return data.order.map((id: number) => ({ id, name: names.get(id) }));
+    }
     if (Array.isArray(data.channels)) return data.channels.map((c: { id: number; name: string }) => ({ id: c.id, name: c.name }));
     throw new Error('JSON biçimi tanınmadı');
   }
+  if (!trimmed) throw new Error('Dosya boş');
   const lines = trimmed.split(/\r?\n/).filter(Boolean);
   const sep = lines[0].includes(';') ? ';' : lines[0].includes(',') ? ',' : '\t';
-  const header = lines[0].split(sep).map((h) => h.trim().toLowerCase());
+  const records: string[][] = [];
+  let row: string[] = [], cell = '', quoted = false;
+  for (let i = 0; i < trimmed.length; i++) {
+    const ch = trimmed[i];
+    if (ch === '"') {
+      if (quoted && trimmed[i + 1] === '"') { cell += '"'; i++; }
+      else if (quoted || !cell.trim()) quoted = !quoted;
+      else cell += ch;
+    } else if (!quoted && (ch === sep || ch === '\n' || ch === '\r')) {
+      row.push(cell.trim()); cell = '';
+      if (ch !== sep) {
+        if (row.some(Boolean)) records.push(row);
+        row = [];
+        if (ch === '\r' && trimmed[i + 1] === '\n') i++;
+      }
+    } else cell += ch;
+  }
+  if (quoted) throw new Error('CSV dosyasında kapanmamış tırnak var');
+  row.push(cell.trim());
+  if (row.some(Boolean)) records.push(row);
+  const header = records[0].map((h) => h.toLowerCase());
   const idCol = header.findIndex((h) => h === 'kanal_id' || h === 'id');
   const nameCol = header.findIndex((h) => h === 'kanal_adi' || h === 'name' || h === 'ad');
   if (idCol < 0 && nameCol < 0) return lines.map((l) => ({ name: l.trim() }));
-  return lines.slice(1).map((line) => {
-    const cells = line.split(sep).map((c) => c.trim().replace(/^"|"$/g, ''));
+  return records.slice(1).map((cells) => {
     const id = idCol >= 0 && cells[idCol] ? Number(cells[idCol]) : undefined;
     return { id: Number.isFinite(id) ? id : undefined, name: nameCol >= 0 ? cells[nameCol] : undefined };
   });

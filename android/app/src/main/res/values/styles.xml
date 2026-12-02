@@ -1,0 +1,24 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorPrimary">#38BDF8</item>
+        <item name="android:colorPrimaryDark">#080D16</item>
+        <item name="android:colorAccent">#5EB8FF</item>
+        <item name="android:windowBackground">@drawable/bg_screen</item>
+        <item name="android:textColorPrimary">#F1F5F9</item>
+        <item name="android:textColorSecondary">#94A3B8</item>
+        <item name="android:alertDialogTheme">@style/TvAlertDialog</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <style name="TvAlertDialog" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#5EB8FF</item>
+        <item name="android:colorPrimary">#38BDF8</item>
+        <item name="android:textColorPrimary">#F1F5F9</item>
+        <item name="android:textColorSecondary">#CBD5E1</item>
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:backgroundDimAmount">0.72</item>
+    </style>
+</resources>

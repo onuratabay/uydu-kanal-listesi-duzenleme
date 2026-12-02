@@ -1,5 +1,10 @@
 # TV Kanal Yöneticisi
 
+Android TV / Google TV için yerel uygulama `android/` klasöründedir. Kurulum ve derleme:
+[Android sürümü](android/README.md). Google Play hazırlıkları ve henüz tamamlanmamış yayın adımları:
+[mağaza paketi](distribution/play/README.md). Masaüstü sürümünün TV otomasyonu ile Android
+dağıtım sürümünün desteklediği özellikler farklıdır; Android dağıtımında sistem kanal yazma kapalıdır.
+
 Xiaomi TV A55 (MiTV-MZTU0, Android TV 14, MediaTek "merak") uydu kanal listesini Mac'ten ADB ile
 okuyan, tarayıcıda topluca düzenleten ve sıralamayı TV'ye geri uygulayan yerel araç.
 
@@ -43,7 +48,8 @@ kaynak kanala gidilir → OK (kanal tutulur) → SAĞ + OK (numara diyaloğu) �
 
 ## Güvenlik
 
-- Root, bootloader, uygulama kaldırma, kanal silme, fabrika ayarı: **yok**.
+- Root, bootloader, uygulama kaldırma ve fabrika ayarı: **yok**. Masaüstü sürümünde çift kanalları
+  silme özelliği vardır; ayrı açık onay gerektirir. Sıra yedeği silinen kanalları geri oluşturamaz.
 - Taşıma modu açıkken YUKARI/AŞAĞI tuşu **asla** gönderilmez (TV'de bu tuşlar kanalı kaydırır).
 - Her adımdan sonra ekran `uiautomator` ile okunur; beklenmeyen durumda taşıma modu değişiklik
   yapmadan kapatılır (kaynak = hedef iken OK) ve işlem durur.

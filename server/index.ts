@@ -246,6 +246,7 @@ app.post('/api/apply', h(async (req, res) => {
         : `${result.done} taşıma uygulandı; TV listesi hedef sırada`;
     } catch (e) {
       await persist();
+      if (e instanceof StopRequested) throw e;
       throw new Error(`${(e as Error).message} (${done} taşıma tamamlanmıştı)`, { cause: e });
     }
   });

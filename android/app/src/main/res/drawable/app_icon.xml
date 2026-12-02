@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Deep studio midnight backdrop -->
+    <path
+        android:fillColor="#09101D"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Ambient halo -->
+    <path
+        android:fillColor="#13294B"
+        android:pathData="M54,12 A42,42 0 1,1 53.99,12 Z" />
+    <!-- Outer luminous TV bezel -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M24,26 h60 a8,8 0 0,1 8,8 v34 a8,8 0 0,1 -8,8 h-60 a8,8 0 0,1 -8,-8 v-34 a8,8 0 0,1 8,-8 z" />
+    <!-- Inner dark glass screen -->
+    <path
+        android:fillColor="#0B1526"
+        android:pathData="M26,31 h56 a4,4 0 0,1 4,4 v32 a4,4 0 0,1 -4,4 h-56 a4,4 0 0,1 -4,-4 v-32 a4,4 0 0,1 4,-4 z" />
+    <!-- Active highlighted channel row -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M31,38 h33 a2.5,2.5 0 0,1 0,5 h-33 a2.5,2.5 0 0,1 0,-5 z" />
+    <!-- Secondary channel rows -->
+    <path
+        android:fillColor="#E2EEFF"
+        android:pathData="M31,49 h27 a2.5,2.5 0 0,1 0,5 h-27 a2.5,2.5 0 0,1 0,-5 z" />
+    <path
+        android:fillColor="#89A9D4"
+        android:pathData="M31,60 h21 a2.5,2.5 0 0,1 0,5 h-21 a2.5,2.5 0 0,1 0,-5 z" />
+    <!-- Sort chevrons on right -->
+    <path
+        android:fillColor="#7DD3FC"
+        android:pathData="M74,40 l6,7 h-12 z" />
+    <path
+        android:fillColor="#94B8E6"
+        android:pathData="M74,62 l6,-7 h-12 z" />
+    <!-- Minimal TV stand -->
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M42,81 h24 a2.5,2.5 0 0,1 0,5 h-24 a2.5,2.5 0 0,1 0,-5 z" />
+</vector>
