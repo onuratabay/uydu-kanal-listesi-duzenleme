@@ -170,7 +170,7 @@ public final class MainActivity extends Activity {
         emptyTitle = label(getString(R.string.empty_title), 19, TEXT_PRIMARY, true);
         emptyTitle.setGravity(Gravity.CENTER);
         emptyBox.addView(emptyTitle);
-        emptySubtitle = label(getString(R.string.empty_list), 14.5f, TEXT_SECONDARY, false);
+        emptySubtitle = label(getString(BuildConfig.TV_ACCESSIBILITY_ENABLED ? R.string.empty_list : R.string.empty_list_offline), 14.5f, TEXT_SECONDARY, false);
         emptySubtitle.setGravity(Gravity.CENTER);
         emptySubtitle.setLineSpacing(dp(4), 1f);
         LinearLayout.LayoutParams emptySubLp = new LinearLayout.LayoutParams(-2, -2);
@@ -200,13 +200,17 @@ public final class MainActivity extends Activity {
         dockScroll.addView(actions);
 
         addSection(R.string.section_source, true);
-        firstActionButton = addAction(R.string.read_tv, this::readTv, R.drawable.bg_action_primary, true, listId);
+        if (BuildConfig.TV_ACCESSIBILITY_ENABLED) {
+            firstActionButton = addAction(R.string.read_tv, this::readTv, R.drawable.bg_action_primary, true, listId);
+            addAction(R.string.import_file, this::importFile, R.drawable.bg_action_button, false, listId);
+        } else {
+            firstActionButton = addAction(R.string.import_file, this::importFile, R.drawable.bg_action_primary, true, listId);
+        }
         int firstActionId = View.generateViewId();
         firstActionButton.setId(firstActionId);
         list.setNextFocusRightId(firstActionId);
         search.setNextFocusRightId(firstActionId);
 
-        addAction(R.string.import_file, this::importFile, R.drawable.bg_action_button, false, listId);
         addAction(R.string.sample, this::loadSample, R.drawable.bg_action_button, false, listId);
 
         addSection(R.string.section_organize, false);
@@ -228,13 +232,16 @@ public final class MainActivity extends Activity {
         }
 
         addSection(R.string.section_system, false);
-        addAction(R.string.stop, () -> {
-            TvAccessibilityService service = TvAccessibilityService.active();
-            if (service != null) service.stop();
-            showStatus(store.lastOperation());
-        }, R.drawable.bg_action_subtle, false, listId);
+        if (BuildConfig.TV_ACCESSIBILITY_ENABLED) {
+            addAction(R.string.stop, () -> {
+                TvAccessibilityService service = TvAccessibilityService.active();
+                if (service != null) service.stop();
+                showStatus(store.lastOperation());
+            }, R.drawable.bg_action_subtle, false, listId);
+        }
         addAction(R.string.compatibility, this::compatibility, R.drawable.bg_action_subtle, false, listId);
-        addAction(R.string.privacy, () -> message(getString(R.string.privacy), getString(R.string.privacy_content)), R.drawable.bg_action_subtle, false, listId);
+        addAction(R.string.privacy, () -> message(getString(R.string.privacy),
+            getString(BuildConfig.TV_ACCESSIBILITY_ENABLED ? R.string.privacy_content : R.string.privacy_content_release)), R.drawable.bg_action_subtle, false, listId);
 
         // Bottom telemetry and remote hint bar
         LinearLayout statusBar = new LinearLayout(this);
@@ -317,11 +324,11 @@ public final class MainActivity extends Activity {
             }
             summary.setText(getString(R.string.list_summary, doc.channels.size(), doc.device));
             emptyTitle.setText(R.string.no_matches);
-            emptySubtitle.setText(query.isEmpty() ? getString(R.string.empty_list) : "");
+            emptySubtitle.setText(query.isEmpty() ? getString(BuildConfig.TV_ACCESSIBILITY_ENABLED ? R.string.empty_list : R.string.empty_list_offline) : "");
         } else {
             summary.setText(R.string.intro);
             emptyTitle.setText(R.string.empty_title);
-            emptySubtitle.setText(R.string.empty_list);
+            emptySubtitle.setText(BuildConfig.TV_ACCESSIBILITY_ENABLED ? R.string.empty_list : R.string.empty_list_offline);
         }
         adapter.notifyDataSetChanged();
         if (undoButton != null) undoButton.setAlpha(editor.canUndo() ? 1f : 0.45f);
@@ -453,9 +460,13 @@ public final class MainActivity extends Activity {
         }).show();
     }
 
-    private boolean isTvBusy() { TvAccessibilityService service = TvAccessibilityService.active(); return service != null && service.busy(); }
+    private boolean isTvBusy() {
+        if (!BuildConfig.TV_ACCESSIBILITY_ENABLED) return false;
+        TvAccessibilityService service = TvAccessibilityService.active();
+        return service != null && service.busy();
+    }
     private void edit(Runnable mutation) {
-        if (editor.document() == null || loading) { showStatus(getString(R.string.import_first)); return; }
+        if (editor.document() == null || loading) { showStatus(getString(BuildConfig.TV_ACCESSIBILITY_ENABLED ? R.string.import_first : R.string.import_first_offline)); return; }
         if (isTvBusy()) { showStatus(getString(R.string.operation_busy)); return; }
         try { mutation.run(); render(); save(false); } catch (Exception e) { error(e); }
     }
@@ -471,17 +482,17 @@ public final class MainActivity extends Activity {
         if (isTvBusy()) { showStatus(getString(R.string.operation_busy)); return; }
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE);
         intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/json", "text/csv", "text/plain", "application/octet-stream"});
-        try { startActivityForResult(intent, IMPORT); } catch (ActivityNotFoundException e) { showStatus(getString(R.string.no_file_picker)); }
+        try { startActivityForResult(intent, IMPORT); } catch (ActivityNotFoundException e) { showStatus(getString(BuildConfig.TV_ACCESSIBILITY_ENABLED ? R.string.no_file_picker : R.string.no_file_picker_offline)); }
     }
     private void exportFile(boolean csv) {
         ChannelDocument doc = editor.document();
-        if (doc == null) { showStatus(getString(R.string.import_first)); return; }
+        if (doc == null) { showStatus(getString(BuildConfig.TV_ACCESSIBILITY_ENABLED ? R.string.import_first : R.string.import_first_offline)); return; }
         try { pendingExport = csv ? ChannelCodec.csv(doc) : ChannelCodec.json(doc); }
         catch (Exception e) { error(e); return; }
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
             .setType(csv ? "text/csv" : "application/json").putExtra(Intent.EXTRA_TITLE, csv ? "channel-order.csv" : "channel-order.json");
         try { startActivityForResult(intent, csv ? EXPORT_CSV : EXPORT_JSON); }
-        catch (ActivityNotFoundException e) { pendingExport = null; showStatus(getString(R.string.no_file_picker)); }
+        catch (ActivityNotFoundException e) { pendingExport = null; showStatus(getString(BuildConfig.TV_ACCESSIBILITY_ENABLED ? R.string.no_file_picker : R.string.no_file_picker_offline)); }
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
@@ -538,6 +549,7 @@ public final class MainActivity extends Activity {
         confirm(getString(R.string.write_consent), () -> accessibility(true, maxMoves));
     }
     private void accessibility(boolean write, int maxMoves) {
+        if (!BuildConfig.TV_ACCESSIBILITY_ENABLED) return;
         if (Build.VERSION.SDK_INT < 33) { message(getString(R.string.compatibility), getString(R.string.android_13_required)); return; }
         try { getPackageManager().getPackageInfo(TvScreen.PACKAGE, 0); }
         catch (android.content.pm.PackageManager.NameNotFoundException e) { message(getString(R.string.compatibility), getString(R.string.adapter_unavailable)); return; }
@@ -565,6 +577,10 @@ public final class MainActivity extends Activity {
     }
 
     private void compatibility() {
+        if (!BuildConfig.TV_ACCESSIBILITY_ENABLED) {
+            message(getString(R.string.compatibility), getString(R.string.compatibility_details_release, Build.MANUFACTURER, Build.MODEL, Build.VERSION.RELEASE));
+            return;
+        }
         String version;
         try { PackageInfo info = getPackageManager().getPackageInfo(TvScreen.PACKAGE, 0); version = info.versionName; }
         catch (android.content.pm.PackageManager.NameNotFoundException e) { version = getString(R.string.not_installed); }

@@ -5,19 +5,15 @@ TV Kanal Yöneticisi, Android TV ve Google TV üzerinde kanal listesi belgelerin
 • Arama, geri al ve yinele ile listenizi düzenleyin.
 • Uyumlu JSON ve CSV kanal belgelerini içe ve dışa aktarın.
 • Düzenlemelerinizi TV'nizde yerel olarak saklayın, önceki belgeye dönün.
+• Örnek kanal listesiyle tüm özellikleri hemen deneyin.
 • Türkçe veya İngilizce arayüz kullanın.
 
 TV uyumluluğu
 Dosya düzenleme Android TV 8 ve üzerindeki cihazlarda kullanılabilir. Dosya aktarımı için TV üreticisinin Android sistem dosya seçicisini sağlaması gerekir. Bazı TV'lerde bu bileşen bulunmaz.
 
-TV ekranından okuma isteğe bağlıdır; Android TV 13 ve üzeri ile desteklenen Xiaomi LiveTV kanal yeniden düzenleme ekranını gerektirir. Diğer üreticiler ve tüm LiveTV sürümleri desteklenmez. Cihaz uyumluluğu kontrol edilmelidir.
+Bu sürüm TV'nin sistem kanal sırasını değiştirmez ve kanal silmez. Düzenlediğiniz JSON/CSV belgeleri üreticinin USB kanal veritabanı biçimi değildir. Listeler kanal sırasını saklar; frekans veya diğer yayın parametrelerinin tam yedeği değildir.
 
-Bu dağıtım sürümü TV'nin sistem kanal sırasını değiştirmez ve kanal silmez. Düzenlediğiniz JSON/CSV belgeleri üreticinin USB kanal veritabanı biçimi değildir. Listeler kanal sırasını saklar; frekans veya diğer yayın parametrelerinin tam yedeği değildir.
-
-İsteğe bağlı erişilebilirlik erişimi
-Kanal listesini ekrandan okumayı seçerseniz uygulama, açık onayınızla Android Erişilebilirlik Hizmeti'ni kullanır. Yalnız başlattığınız işlem sırasında Xiaomi LiveTV kanal düzenleme ekranındaki kanal adlarını, numaralarını ve kilit simgelerini okur, listede gezinir. Diğer uygulamaların içeriğini işlemez. Veriler cihazda kalır. Erişimi Android ayarlarından her zaman kapatabilirsiniz.
-
-Çevrimdışı kullanım
-Reklam, hesap açma ve analiz yazılımı yoktur. Uygulamanın ağ izni yoktur; veriler geliştiriciye veya üçüncü taraflara gönderilmez. Dosya dışa aktardığınızda kaydetme konumunu siz seçersiniz.
+Çevrimdışı ve gizlilik odaklı
+Reklam, hesap açma, analiz yazılımı, ağ izni veya erişilebilirlik izni yoktur. Verileriniz yalnızca cihazınızda kalır; geliştiriciye veya üçüncü taraflara gönderilmez. Dosya dışa aktardığınızda kaydetme konumunu siz seçersiniz.
 
 Geliştirici: Onur Atabay

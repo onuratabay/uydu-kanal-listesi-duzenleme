@@ -5,19 +5,15 @@ TV Channel Manager lets you organize channel-list documents on Android TV and Go
 • Search, undo and redo your edits.
 • Import and export compatible JSON and CSV channel documents.
 • Keep edits locally on your TV and restore the previous document.
+• Try all features right away with the built-in sample list.
 • Use English or Turkish.
 
 TV compatibility
 File editing is available on Android TV 8 and newer. File transfer requires the Android system document picker supplied by your TV manufacturer. Some TVs do not include this component.
 
-Optional TV-screen reading requires Android TV 13 or newer and a supported Xiaomi LiveTV channel rearrangement screen. Other manufacturers and all LiveTV versions are not supported. Device compatibility must be checked.
-
 This release does not change the TV's system channel order or delete channels. Edited JSON/CSV documents are not a manufacturer's USB channel database format. They preserve channel order, not a complete backup of tuning frequencies or broadcast parameters.
 
-Optional accessibility access
-If you choose screen reading, the app uses Android Accessibility Service with your explicit consent. Only during an operation you start, it reads channel names, numbers and lock icons from Xiaomi LiveTV's channel editing screen and navigates that list. It does not process other apps' content. Data stays on the device. You can disable access in Android settings at any time.
-
-Offline operation
-No ads, accounts or analytics. The app has no network permission and does not send data to the developer or third parties. You choose where exported files are saved.
+Offline & privacy-first
+No ads, accounts, analytics, network permission or accessibility permission. All data stays locally on your TV and is never sent to the developer or third parties. You choose where exported files are saved.
 
 Developer: Onur Atabay

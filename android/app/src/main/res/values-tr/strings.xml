@@ -92,4 +92,9 @@
     <string name="badge_offline">"ÇEVRİMDIŞI"</string>
     <string name="empty_title">"Henüz kanal listesi yok"</string>
     <string name="no_matches">"Aramanızla eşleşen kanal bulunamadı."</string>
+    <string name="empty_list_offline">"Bir JSON / CSV dosyası aktarın veya örnek listeyi deneyin."</string>
+    <string name="import_first_offline">"Önce bir kanal listesi aktarın veya örnek listeyi deneyin."</string>
+    <string name="no_file_picker_offline">"Bu TV’de sistem dosya seçicisi yok. Bu cihazda dosya aktarımı kullanılamıyor."</string>
+    <string name="privacy_content_release">"Geliştirici: Onur Atabay. Uygulama tamamen çevrimdışı çalışır. Reklam, analiz, hesap, ağ izni veya erişilebilirlik hizmeti içermez. Kanal adları, sıralama ve yerel yedekler yalnızca TV’nizde uygulamanın özel depolamasında saklanır. Dışa aktarılan dosyalar yalnızca sistem dosya seçicisiyle seçtiğiniz konuma yazılır. Geliştiriciye veya üçüncü taraflara veri gönderilmez. Tüm uygulama verilerini Android ayarlarından temizleyebilir veya uygulamayı kaldırabilirsiniz; dışa aktardığınız dosyaları ayrıca silmeniz gerekir."</string>
+    <string name="compatibility_details_release">"Cihaz: %1$s %2$s\nAndroid: %3$s\n\nDosya düzenleme: kullanılabilir (Android TV 8+)\nİzinler: ağ veya erişilebilirlik izni gerekmez\n\nBu sürüm yalnızca yerel JSON ve CSV kanal belgelerini düzenler. Üreticinin kanal veritabanına erişmez ve sistem kanallarını değiştirmez."</string>
 </resources>

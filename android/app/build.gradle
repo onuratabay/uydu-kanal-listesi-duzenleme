@@ -9,18 +9,20 @@ android {
         applicationId 'com.onuratabay.tvchannels'
         minSdk 26
         targetSdk 36
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 2
+        versionName '0.1.1'
     }
     buildFeatures { buildConfig true }
     buildTypes {
         debug {
             applicationIdSuffix '.debug'
             versionNameSuffix '-internal'
+            buildConfigField 'boolean', 'TV_ACCESSIBILITY_ENABLED', 'true'
             buildConfigField 'boolean', 'TV_WRITE_ENABLED', 'true'
         }
         release {
-            // Gerçek TV doğrulaması ve Play izin incelemesi tamamlanana kadar kapalı.
+            // Google Play dağıtımında erişilebilirlik servisi ve sistem kanal yazma kapalıdır.
+            buildConfigField 'boolean', 'TV_ACCESSIBILITY_ENABLED', 'false'
             buildConfigField 'boolean', 'TV_WRITE_ENABLED', 'false'
             minifyEnabled false
         }

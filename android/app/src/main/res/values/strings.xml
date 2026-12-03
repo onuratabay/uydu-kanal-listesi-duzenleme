@@ -92,4 +92,9 @@
     <string name="badge_offline">"OFFLINE"</string>
     <string name="empty_title">"No channel list loaded"</string>
     <string name="no_matches">"No channels match your search."</string>
+    <string name="empty_list_offline">"Import a JSON / CSV file or try the sample list."</string>
+    <string name="import_first_offline">"Import a channel list or try the sample list first."</string>
+    <string name="no_file_picker_offline">"This TV has no system file picker. File transfer is unavailable on this device."</string>
+    <string name="privacy_content_release">"Developer: Onur Atabay. This app works completely offline. It contains no ads, analytics, accounts, network permission, or accessibility service. Channel names, order, and local backups are stored only in the app’s private storage on your TV. Exported files are written only to a location you choose via the system file picker. No data is sent to the developer or third parties. You can remove all app data in Android settings or uninstall the app; files you exported must be deleted separately."</string>
+    <string name="compatibility_details_release">"Device: %1$s %2$s\nAndroid: %3$s\n\nFile editing: available (Android TV 8+)\nPermissions: no network or accessibility permission required\n\nThis release edits local JSON and CSV channel documents only. It does not access the manufacturer’s channel database or change system channels."</string>
 </resources>
